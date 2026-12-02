@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.db
+.env
+.venv/
+build/
+dist/
+*.log
+*.csv
+*.tar.gz
+*.pkg
+.DS_Store

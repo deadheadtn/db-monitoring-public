@@ -1,0 +1,128 @@
+
+  <div class="main-content">
+    <!-- Top navbar -->
+    <nav class="navbar navbar-top navbar-expand-md navbar-dark" id="navbar-main">
+      <div class="container-fluid">
+        <!-- Brand -->
+        <a class="h4 mb-0 text-white text-uppercase d-none d-lg-inline-block" href="/">Dashboard</a>
+        <!-- Form -->
+        <form class="navbar-search navbar-search-dark form-inline mr-3 d-none d-md-flex ml-lg-auto">
+          <div class="form-group mb-0">
+            <div class="input-group input-group-alternative">
+              <div class="input-group-prepend">
+                <span class="input-group-text"><i class="fas fa-search"></i></span>
+              </div>
+              <input class="form-control" placeholder="Search" type="text">
+            </div>
+          </div>
+        </form>
+        <!-- User -->
+        {% include 'includes/user-dropdown.html' %}
+        
+      </div>
+    </nav>
+    <!-- Header -->
+    <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8">
+      
+      <div class="container-fluid">
+        <div class="header-body">
+          <!-- Card stats -->
+          <div class="row">
+            <div class="col-xl-3 col-lg-6">
+
+            </div>
+            <div class="col-xl-3 col-lg-6">
+
+            </div>
+            <div class="col-xl-3 col-lg-6">
+
+            </div>
+            <div class="col-xl-3 col-lg-6">
+              <div class="card card-stats mb-4 mb-xl-0">
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Page content -->
+    <div class="container-fluid mt--7">
+      
+      <!-- Table -->
+      <div class="row">
+        <div class="col">
+          <div class="card shadow">
+            {%if msg %}
+            <div align="center" class="alert alert-danger">{{msg}}</div>
+            {%endif%}
+            <div class="card-header border-0">
+              <h2 class="mb-0">Download Sniffing Agent</h2>
+            </div>
+            <div class="card-body py-4" align="center">
+              <div class="row">
+            <div class="col-sm-4 col-sm-1 col-lg-2">
+              <h3>Latest Version: </h3>
+            </div>
+            <div class="col-xl-3 col-lg-6" align="center">
+              <br><br><br>
+            <a href="/static/assets/sniffer/sniffer.pyc" <button type="button" class="btn btn-outline-success"><i class="fa fa-download" aria-hidden="true"></i>  Download</button></a>
+            </div>
+            <div  align="left" class="col-xl-6 col-lg-6">
+              <p>Launch the Sniffer in 3 commands</p>
+            <code style="font-size: 20px;">root@vps:~# apt install strace</code><br>
+            <code style="font-size: 20px;">root@vps:~# export SNIFF_USER='your username'</code><br>
+            <code style="font-size: 20px;">root@vps:~# python sniffer.pyc &</code><br>
+            </div>
+            
+            </div>
+          </div> 
+          
+            <div class="card-body py-4" align="center">
+              <div class="row">
+            <div class="col-sm-4 col-sm-1 col-lg-2">
+              <h3>OS Compatibility</h3>
+            </div>
+            <div class="col-xl-3 col-lg-1">
+              <img height=100px src="https://upload.wikimedia.org/wikipedia/commons/0/04/Debian_logo.png">
+            </div>
+            <div class="col-xl-3 col-lg-6">
+              <img  height= 100px src="http://mspoweruser.com/wp-content/uploads/2016/06/Redhat-Linux-Dot-NEt.jpg">
+            </div>
+            <div class="col-xl-3 col-lg-6">
+              <img  height= 100px src="https://www.teimouri.net/wp-content/uploads/2019/09/centos-logo.png">
+            </div>
+
+            </div>
+          </div>
+            <div class="card-body py-4" align="center">
+              <div class="row">
+            <div class="col-sm-4 col-sm-1 col-lg-2">
+              <h3>DBMS Compatibility</h3>
+            </div>
+            <div class="col-xl-3 col-lg-1" >
+              <img height=90px src="https://logos-download.com/wp-content/uploads/2016/09/MongoDB_logo_Mongo_DB.png">
+            </div>
+            <div class="col-xl-3 col-lg-6 align="center"">
+              <img  height= 100px src="https://howtolearn.me/wp-content/uploads/2014/04/MySQL-Logo.jpg">
+            </div>
+            <div class="col-xl-3 col-lg-6">
+              <img  height= 100px src="http://allvectorlogo.com/img/2017/02/oracle-database-logo.png">
+            </div>
+            
+            </div>
+          </div>   
+          
+          </div>
+            </div>
+            
+          </div>
+      </div>
+      
+    </div>
+    
+      {% include 'includes/footer.html' %}
+  </div>
+  
+
+      

@@ -1,0 +1,242 @@
+
+  <div class="main-content">
+    <!-- Top navbar -->
+    <nav class="navbar navbar-top navbar-expand-md navbar-dark" id="navbar-main">
+      <div class="container-fluid">
+        <!-- Brand -->
+        <a class="h4 mb-0 text-white text-uppercase d-none d-lg-inline-block" href="/">Dashboard</a>
+        <!-- Form -->
+        <form class="navbar-search navbar-search-dark form-inline mr-3 d-none d-md-flex ml-lg-auto">
+          <div class="form-group mb-0">
+            <div class="input-group input-group-alternative">
+              <div class="input-group-prepend">
+                <span class="input-group-text"><i class="fas fa-search"></i></span>
+              </div>
+              <input class="form-control" placeholder="Search" type="text">
+            </div>
+          </div>
+        </form>
+        <!-- User -->
+        {% include 'includes/user-dropdown.html' %}
+      </div>
+    </nav>
+    <!-- Header -->
+{% include 'includes/top-stats.html' %}
+    <!-- Page content -->
+ 
+    <div class="container-fluid mt--7">
+      <!-- Dark table -->
+      <button  style="margin-bottom: 20px;" type="button" class="btn btn-warning" data-toggle="modal" data-target="#myModal">
+               {{selected}}
+              </button>
+              {% if selected=="MongoDB" %}
+      <div class="row">
+        <div class="col">
+          <div class="card bg-default shadow">
+            
+            <div class="card-header bg-transparent border-0">
+              <h3 class="text-white mb-0">Map</h3>
+            </div>
+            <div class="table-responsive">
+               <div id="vmap" style="width: 100%; height: 700px;"></div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+      <div class="row">
+        <div class="col">
+           {% if selected=="MongoDB" %}
+          <div class="card bg-default shadow">
+            <div class="card-header bg-transparent border-0">
+             
+                <select class="form-control" id="exampleFormControlSelect1" onchange="myFunction()">
+                  <option value="Select">Select</option>
+                  <option value="Authorized">Authorized</option>
+                  <option value="Unauthorized">Unauthorized</option>
+                  <option value="Metadata">Metadata</option>
+                </select>
+              
+            </div>
+            <div class="table-responsive">
+              <table class="table align-items-center table-dark table-flush">
+                <thead class="thead-dark">
+                  <tr>
+                    <th scope="col">Time</th>
+                    <th scope="col">Database</th>
+                    <th scope="col">IP</th>
+                    <th scope="col">Port</th>
+                    <th scope="col">Action</th>
+                    {% if type == "Unauthorized" %}
+                    <th scope="col">User</th>
+                    {% endif %}
+                    <th scope="col">conid</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                  {% for item in data %}
+                  <tr>
+                    <th scope="row">
+                      <div class="media align-items-center">
+                        
+                        <div class="media-body">
+                          <span class="mb-0 text-sm">{{item['_source'].Time}}</span>
+                        </div>
+                      </div>
+                    </th>
+                    <th scope="row">
+                      <div class="media align-items-center">
+                        
+                        <div class="media-body">
+                          <span class="mb-0 text-sm">{{item['_source'].Database}}</span>
+                        </div>
+                      </div>
+                    </th>
+                    <td>
+                      <div class="media align-items-center">
+                        
+                        <div class="media-body">
+                          <span class="mb-0 text-sm">{{item['_source'].IP}}</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="media align-items-center">
+                        
+                        <div class="media-body">
+                          <span class="mb-0 text-sm">{{item['_source'].Port}}</span>
+                        </div>
+                      </div>
+                    </td>
+                     <td>
+                      <div class="media align-items-center">
+                        
+                        <div class="media-body">
+                          <span class="mb-0 text-sm">{{item['_source'].Action}}</span>
+                        </div>
+                      </div>
+                    </td>
+                    {% if type == "Unauthorized" %}
+                     <td>
+                      <div class="media align-items-center">
+                        
+                        <div class="media-body">
+                          <span class="mb-0 text-sm">{{item['_source'].User.application}}</span>
+                        </div>
+                      </div>
+                    </td>
+                    {% endif %}
+                     <td>
+                      <div class="media align-items-center">
+                        
+                        <div class="media-body">
+                          <span class="mb-0 text-sm">{{item['_source'].Conid}}</span>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+           
+          </div>
+           {% else %}
+          <div class="card bg-default shadow">
+            <div class="card-header bg-transparent border-0">
+              
+            </div>
+            <div class="table-responsive">
+              <table class="table align-items-center table-dark table-flush">
+                <thead class="thead-dark">
+                  <tr>
+                    <th scope="col">Executed</th>
+                    <th scope="col">Query</th>
+                    <th scope="col">Message</th>
+                    <th scope="col">Data</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                  {% for item in data %}
+                  <tr>
+                    <th scope="row">
+                      <div class="media align-items-center">
+                        
+                        <div class="media-body">
+                          <span class="mb-0 text-sm">{{item['_source'].executed}}</span>
+                        </div>
+                      </div>
+                    </th>
+                    <td>
+                      <div class="media align-items-center">
+                        
+                        <div class="media-body">
+                          <span class="mb-0 text-sm">{{item['_source'].Query}}</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="media align-items-center">
+                        
+                        <div class="media-body">
+                          <span class="mb-0 text-sm">{{item['_source'].Message}}</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="media align-items-center">
+                        
+                        <div class="media-body">
+                          <span class="mb-0 text-sm">{{item['_source'].data}}</span>
+                        </div>
+                      </div>
+                    </td>
+             
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+           
+          </div>
+           {% endif %}
+        </div>
+      </div>
+      
+
+      {% include 'includes/footer.html' %}
+            <div class="modal" id="myModal">
+      <div class="modal-dialog">
+        <div class="modal-content">
+    
+          <!-- Modal Header -->
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+          </div>
+    
+          <!-- Modal body -->
+          <div class="modal-body">
+            <select class="form-control" id="changedbmsthreat" onchange="changedbms_threat()">
+               <option value="{{selected}}">Switch DBMS</option>
+              {% for item in dbms_available %}
+            
+              <option value="{{item}}">{{item}}</option>
+              {% endfor %}
+              
+            </select>
+          </div>
+    
+          <!-- Modal footer -->
+          <div class="modal-footer">
+            <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+          </div>
+    
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+  
