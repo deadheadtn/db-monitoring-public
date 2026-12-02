@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/banner.jpg" alt="DB-Monitoring DAM Platform" width="100%" />
+</p>
+
 # Threat and Behavior Analysis on Databases (DB-Monitoring)
 
 [![CI](https://github.com/deadheadtn/db-monitoring-public/actions/workflows/ci.yml/badge.svg)](https://github.com/deadheadtn/db-monitoring-public/actions/workflows/ci.yml)
