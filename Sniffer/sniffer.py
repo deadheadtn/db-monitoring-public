@@ -14,20 +14,20 @@ import time
 from linux_metrics import cpu_stat
 
 pattern = [
- "SELECT\s((\*)|(DISTINCT\s[a-zA-Z,]+)|([\sa-zA-Z,()]+))\sFROM\s([A-Z][a-z]+|[a-z]+)((\sORDER\sBY\s([A-Z][a-z]+|[a-z]+)))?\;$",
-"SELECT\s((\*)|(DISTINCT\s[a-zA-Z,]+)|([\sa-zA-Z,]+))\sFROM\s([A-Z][a-z]+|[a-z]+)((\sORDER\sBY\s([A-Z][a-z]+|[a-z]+)))?\;$",
-"SELECT\s((\*)|(DISTINCT\s[a-zA-Z,]+)|([\sa-zA-Z,]+))\sFROM\s([A-Z][a-z]+|[a-z]+)((\sORDER\sBY\s([A-Z][a-z]+|[a-z]+)))?((\sWHERE\s[\sa-zA-Z,\*\'\=]+))?((\;))?$",
-"SELECT\sCOUNT\s\*\sFROM\s([A-Z][a-z]+|[a-z]+)\;$",
-"SELECT\s((\*)|([\sa-zA-Z,]+))\sFROM\s([A-Z][a-z]+|[a-z]+)((\sWHERE\s[\sa-zA-Z,\*\'\=]+))((\;))?$",
-"SELECT\s([a-zA-Z]+)\(([a-zA-Z]+)\)\sFROM\s([A-Z][a-z]+|[a-z]+)\;$",
-"SELECT\s((\*)|([\sa-zA-Z,()]+))\sFROM\s([A-Z][a-z]+|[a-z]+)\sWHERE\s.+?\;$",
-"INSERT INTO\s([a-zA-Z\(\)\,\s]+)\sVALUES([a-zA-Z\(\)\,\s\'\d]+)\;$",
-"DELETE((\s)|(\s[a-zA-Z]+\s))FROM\s([A-Z][a-z]+|[a-z]+)\sWHERE\s.+?\;$",
-"[\x22\x27]\s*OR\s*\d+\x3d\d+", "(OR|AND)(\s+?).+?=[\x22\x27](\s+?)[\x22\x27]$",
-"(OR|AND)(\s+?).+?=(\s+?)[\x22\x27]$", "([\x22\x27])?(\s+?)--(\s+?)([\x22\x27])?",
-".+?=[\x22\x27]\*[\x22\x27]\s(AND|OR)\s.+?=[\x22\x27][\x22\x27]", "\x3bDROP","--",
-"((\x27)|(\x22))\*((\x27)|(\x22))",
-"\w*((\%6F)|(\%4F))((\%72)|(\%52))(\s?)((\%27)|(\'))",".+?(\%2A).+?$"]
+ r"SELECT\s((\*)|(DISTINCT\s[a-zA-Z,]+)|([\sa-zA-Z,()]+))\sFROM\s([A-Z][a-z]+|[a-z]+)((\sORDER\sBY\s([A-Z][a-z]+|[a-z]+)))?\;$",
+r"SELECT\s((\*)|(DISTINCT\s[a-zA-Z,]+)|([\sa-zA-Z,]+))\sFROM\s([A-Z][a-z]+|[a-z]+)((\sORDER\sBY\s([A-Z][a-z]+|[a-z]+)))?\;$",
+r"SELECT\s((\*)|(DISTINCT\s[a-zA-Z,]+)|([\sa-zA-Z,]+))\sFROM\s([A-Z][a-z]+|[a-z]+)((\sORDER\sBY\s([A-Z][a-z]+|[a-z]+)))?((\sWHERE\s[\sa-zA-Z,\*\'\=]+))?((\;))?$",
+r"SELECT\sCOUNT\s\*\sFROM\s([A-Z][a-z]+|[a-z]+)\;$",
+r"SELECT\s((\*)|([\sa-zA-Z,]+))\sFROM\s([A-Z][a-z]+|[a-z]+)((\sWHERE\s[\sa-zA-Z,\*\'\=]+))((\;))?$",
+r"SELECT\s([a-zA-Z]+)\(([a-zA-Z]+)\)\sFROM\s([A-Z][a-z]+|[a-z]+)\;$",
+r"SELECT\s((\*)|([\sa-zA-Z,()]+))\sFROM\s([A-Z][a-z]+|[a-z]+)\sWHERE\s.+?\;$",
+r"INSERT INTO\s([a-zA-Z\(\)\,\s]+)\sVALUES([a-zA-Z\(\)\,\s\'\d]+)\;$",
+r"DELETE((\s)|(\s[a-zA-Z]+\s))FROM\s([A-Z][a-z]+|[a-z]+)\sWHERE\s.+?\;$",
+r"[\x22\x27]\s*OR\s*\d+\x3d\d+", r"(OR|AND)(\s+?).+?=[\x22\x27](\s+?)[\x22\x27]$",
+r"(OR|AND)(\s+?).+?=(\s+?)[\x22\x27]$", r"([\x22\x27])?(\s+?)--(\s+?)([\x22\x27])?",
+r".+?=[\x22\x27]\*[\x22\x27]\s(AND|OR)\s.+?=[\x22\x27][\x22\x27]", r"\x3bDROP","--",
+r"((\x27)|(\x22))\*((\x27)|(\x22))",
+r"\w*((\%6F)|(\%4F))((\%72)|(\%52))(\s?)((\%27)|(\'))",r".+?(\%2A).+?$"]
 es = Elasticsearch(hosts=os.environ.get("ELASTICSEARCH_URL", "http://localhost:9200"))
 """
 es_mapping = {
@@ -508,39 +508,29 @@ class ThreadingMongo(object):
                 os.system("echo '' > "+stracefile)
 
 
-if os.environ['SNIFF_USER'] is None:
-    print("env var of SNIFF_USER ")
-else:
-    username= os.environ['SNIFF_USER']
-#username = raw_input("""Please enter your Username: """)
-def check_user(username): 
-    URL = "https://mmd.khechine.tn/api/v1/sniffer/login"
-    PARAMS = {'username':username}
+def check_user(username):
+    URL = os.environ.get("SNIFFER_API_URL", "https://mmd.khechine.tn/api/v1/sniffer/login")
+    PARAMS = {'username': username}
     headers = {'content-type': 'application/json'}
-    r = requests.post(url = URL,verify=False, json=PARAMS, headers=headers)
+    r = requests.post(url=URL, verify=False, json=PARAMS, headers=headers)
     data = r.json()
-    if data['Status']=='ok':
-        return True
-    else:
-        return False
+    return data.get('Status') == 'ok'
 
 
-if(check_user(username) ):
-    choice, sgbd, logfile= menu()
-    if(sgbd!=None):
-        for db in sgbd:
-            if db=='oracle':
-                ThreadingOracle()
-                pass
-            if db=='mysqld':
-                ThreadingMysql()
-                pass
-            if db=='mongod':
-                ThreadingMongo()
-                pass
-
-    while(True):
-        pass
-else:
-    username = raw_input("""Please enter your Username: """)
+if __name__ == "__main__":
+    username = os.environ.get('SNIFF_USER')
+    if not username:
+        username = input("Please enter your Username: ")
+    if check_user(username):
+        choice, sgbd, logfile = menu()
+        if sgbd is not None:
+            for db in sgbd:
+                if db == 'oracle':
+                    ThreadingOracle()
+                if db == 'mysqld':
+                    ThreadingMysql()
+                if db == 'mongod':
+                    ThreadingMongo()
+        while True:
+            time.sleep(1)
 
